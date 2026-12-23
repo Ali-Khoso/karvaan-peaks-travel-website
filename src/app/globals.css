@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --color-juniper: #10241f;
+  --color-juniper-deep: #0a1916;
+  --color-juniper-soft: #1c3831;
+  --color-snow: #f3f6f4;
+  --color-glacier: #d5e3df;
+  --color-stone: #53655f;
+  --color-apricot: #f6a44b;
+  --color-apricot-deep: #a4530f;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-snow); color: var(--color-juniper); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 600; letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance; }
+  h3 { letter-spacing: -0.012em; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-apricot); outline-offset: 3px; border-radius: 4px; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-apricot); color: var(--color-juniper-deep); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 3rem; } }
+  .title-xl { font-size: clamp(2.7rem, 7vw, 6rem); line-height: 0.98; }
+  .title-lg { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+  .title-md { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+  .band { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+  .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-stretch: 112%; font-weight: 600; letter-spacing: -0.03em; }
+  .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .6rem; border-radius: 999px; padding: .7rem 1.5rem; font-weight: 600; transition: background-color .2s, color .2s; }
+  .btn-main { background: var(--color-apricot); color: var(--color-juniper-deep); }
+  .btn-main:hover { background: #ffbb70; }
+  .btn-line { box-shadow: inset 0 0 0 1px currentColor; }
+  .btn-line:hover { background: rgb(255 255 255 / .12); }
+  .field { width: 100%; min-height: 50px; border-radius: 10px; border: 1px solid #91a39d; background: #fff; padding: .7rem .9rem; font-size: 1rem; color: var(--color-juniper); }
+}
+
+/* Gentle scroll motion. Browsers without scroll timelines simply show the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .hero-photo { animation: hero-photo linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+  }
+}
+@keyframes rise { from { opacity: .15; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }
+@keyframes hero-photo { to { transform: scale(1.1); opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
