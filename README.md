@@ -4,6 +4,25 @@ A travel website for small-group mountain trips in northern Pakistan. Built with
 
 Karvaan Peaks is a concept brand. Trips, prices and contact details are samples.
 
+## Demo
+
+[![Karvaan Peaks home page](screenshots/01-home.jpg)](https://aliahmedkhoso.dev/videos/karvaan-peaks-travel-website.mp4)
+
+Click the picture to play the demo video, with voiceover.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Home month picker](screenshots/02-home-month-picker.jpg) | ![Home highway climb](screenshots/03-home-highway-climb.jpg) |
+| ![Trips](screenshots/04-trips.jpg) | ![Trip details](screenshots/05-trip-details.jpg) |
+| ![Trip altitude profile](screenshots/06-trip-altitude-profile.jpg) | ![When to go](screenshots/07-when-to-go.jpg) |
+| ![Plan a trip](screenshots/08-plan-a-trip.jpg) |  |
+
+On a phone:
+
+<img src="screenshots/09-mobile-home.jpg" alt="Mobile home" width="240"> <img src="screenshots/10-mobile-trip.jpg" alt="Mobile trip" width="240">
+
 ## Run it
 
 Needs Node.js 20.9 or newer.
@@ -38,3 +57,11 @@ Altitudes are approximate. Check road, permit and visa rules before using any it
 ## Photos
 
 Photos are from Pexels and Unsplash under their free licences. Photographers are credited in `src/data/photos.ts` and on the `/credits` page.
+
+## Where the pictures live
+
+| Folder | What goes in it |
+| --- | --- |
+| `screenshots/` | Screenshots of the running website only |
+| `public/images/` | Trip photos used by the website |
+| `src/app/icon.svg` | The browser tab icon |
